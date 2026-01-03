@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # 静的ファイルをマウント（ホットリロード的に編集を即反映）
+      - ./index.html:/app/index.html:ro
+      - ./style.css:/app/style.css:ro
+      - ./main.js:/app/main.js:ro
